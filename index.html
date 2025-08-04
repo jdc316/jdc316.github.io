@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Joshua Cunningham — Software Engineer</title>
+  <meta name="description" content="Resume of Joshua Cunningham, Software Engineer." />
+
+  <style>
+    :root {
+      --bg: #fcfcfc;
+      --card: #ffffff;
+      --ink: #0a0a0a;
+      --muted: #5b6470;
+      --accent: #0f766e;
+      --chip-bg: #f3f4f6;
+      --chip-brd: #e5e7eb;
+      --rule: #e6e6e6;
+      --scribble: #0f766e22;
+      --doodle: #ffb70333;
+      --ink-2: #111;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 14px/1.55 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; transition: color .2s ease; }
+    a:hover { color: var(--accent); }
+
+    .page {
+      max-width: 920px;
+      margin: 28px auto;
+      padding: 0;
+      background: var(--card);
+      border: 1px solid var(--ink-2);
+      border-radius: 12px;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+      overflow: hidden;
+    }
+
+    .resume-container { display: contents; }
+
+    /* Header */
+    .header {
+      padding: 22px 22px 16px;
+      border-bottom: 1px solid var(--rule);
+      background: linear-gradient(180deg, #fff 0%, #fff 70%, #f9fafb 100%);
+      position: relative;
+    }
+    .header-content { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; }
+    .name { margin: 0; font-size: 26px; letter-spacing: -0.01em; }
+    .title {
+      color: var(--muted); margin-top: 2px; font-size: 14px;
+      display: inline-block; padding: 0 6px; border-radius: 4px;
+    }
+    .contact-info { display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: flex-end; }
+    .contact-item { color: var(--muted); font-size: 13px; }
+    .contact-item a { color: inherit; }
+
+    /* Content */
+    .main-content { display: grid; grid-template-columns: 1fr; gap: 18px; padding: 18px; }
+    .section {
+      background: var(--card);
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+      position: relative;
+      overflow: hidden;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+      will-change: transform;
+    }
+    .section:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.10);
+      border-color: #c7d2fe;
+    }
+    .section::before {
+      content: '';
+      position: absolute;
+      left: -14px; top: 8px; bottom: 8px; width: 6px;
+      background: linear-gradient(180deg, rgba(15,118,110,0.08), rgba(59,130,246,0.08));
+      border-radius: 4px;
+      transition: transform .4s cubic-bezier(0.19, 1, 0.22, 1), opacity .3s ease;
+      transform: translateX(0);
+      opacity: .7;
+    }
+    .section:hover::before {
+      transform: translateX(4px);
+      opacity: 1;
+    }
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      position: relative;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -6px; height: 1px;
+      background: linear-gradient(90deg, #e5e7eb, transparent);
+      transform-origin: left;
+      transform: scaleX(1);
+      transition: transform .3s ease;
+    }
+    .section:hover .section-title::after {
+      transform: scaleX(0.95);
+    }
+
+    /* Experience */
+    .experience-item + .experience-item { margin-top: 14px; padding-top: 14px; border-top: 1px dashed #d7dde6; }
+    .job-header { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: baseline; }
+    .company { font-weight: 800; transition: color .25s ease; }
+    .job-title { color: var(--muted); font-size: 13px; transition: color .25s ease; }
+    .duration {
+      color: var(--muted);
+      font-size: 12px;
+      background: #eef2ff;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid #c7d2fe;
+      transition: transform .25s ease, box-shadow .25s ease;
+      cursor: default;
+    }
+    .experience-item:hover .company { color: #0f172a; }
+    .experience-item:hover .job-title { color: #334155; }
+    .experience-item:hover .duration { transform: translateY(-1px); box-shadow: 0 6px 10px rgba(99,102,241,0.15); }
+    .job-description { margin-top: 6px; color: #334155; }
+
+    /* Skills */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .skill-category h4 { margin: 0 0 6px; font-size: 13px; color: var(--ink); }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .skill-tag {
+      font-size: 12px;
+      color: #0f172a;
+      background: #fff;
+      border: 1px solid #d1d5db;
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      transition: transform .25s cubic-bezier(0.19,1,0.22,1), box-shadow .25s ease, background .2s ease, border-color .2s ease;
+      position: relative;
+    }
+    .skill-tag::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(ellipse at 30% 30%, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 70%);
+      opacity: 0;
+      transition: opacity .25s ease;
+      pointer-events: none;
+    }
+    .skill-tag:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+      border-color: #c7d2fe;
+      background: linear-gradient(45deg, #ffffff, #f8fafc);
+      cursor: pointer;
+    }
+    .skill-tag:hover::after { opacity: 1; }
+
+    /* Education */
+    .education-item {
+      margin-top: 12px;
+      padding-top: 12px;
+      
+    }
+    .education-item + .education-item { border-top: 1px dashed #d7dde6; }
+    .education-item .degree { font-weight: 700; }
+    .education-item .school, .education-item .year { color: var(--muted); }
+
+    /* Responsive */
+    @media (min-width: 900px) {
+      .main-content { grid-template-columns: 1.25fr 0.75fr; }
+      .section.split { grid-column: 1 / -1; }
+    }
+
+    /* Print */
+    @media print {
+      body { background: #fff; color: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .page { box-shadow: none; border: none; margin: 0; border-radius: 0; }
+      a { color: #000; text-decoration: none; }
+      .section { border-color: #000; background: #fff; box-shadow: none; transform: none !important; }
+      .skill-tag { border-color: #000; background: #fff; box-shadow: none; transform: none !important; }
+      .experience-item + .experience-item { border-top-color: #000; }
+      .duration { background: #fff; border-color: #000; box-shadow: none !important; transform: none !important; }
+      .header::after, .section::before, .tape { display: none !important; }
+    }
+
+    /* Tiny footer */
+    .foot {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 16px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 12px;
+      background: #fff;
+    }
+    .btn {
+      background: transparent;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+      border-color: #94a3b8;
+    }
+
+    /* Subtle hover tilt for the whole card on larger screens */
+    @media (hover: hover) and (pointer: fine) {
+      .page {
+        transition: transform .6s cubic-bezier(0.19,1,0.22,1), box-shadow .6s cubic-bezier(0.19,1,0.22,1);
+      }
+      .page:hover {
+        transform: perspective(1000px) rotateX(0.4deg) rotateY(-0.6deg) translateY(-2px);
+        box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+      }
+    }
+
+    /* Contact hover underline grow */
+    .contact-item a {
+      position: relative;
+      text-decoration: none;
+    }
+    .contact-item a::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -2px; height: 1px; width: 100%;
+      background: currentColor;
+      transform-origin: right;
+      transform: scaleX(0);
+      transition: transform .25s ease;
+    }
+    .contact-item a:hover::after { transform-origin: left; transform: scaleX(1); }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="resume-container">
+      <div class="header">
+        <div class="header-content">
+          <div>
+            <h1 class="name">Joshua Cunningham</h1>
+            <div class="title">Software Engineer</div>
+          </div>
+          <div class="contact-info">
+            <div class="contact-item"><span>📱 +1 (804) 994-1697</span></div>
+            <div class="contact-item"><span>✉️ jdc316@gmail.com</span></div>
+            <div class="contact-item"><span>📍 Richmond, VA</span></div>
+            <div class="contact-item"><a href="https://www.linkedin.com/in/jcunningham5/">🔗 <span>LinkedIn</span></a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="main-content">
+        <section class="section">
+          <h2 class="section-title">Professional Experience</h2>
+
+          <div class="experience-item">
+            <div class="job-header">
+              <div>
+                <div class="company">CarMax</div>
+                <div class="job-title">Software Engineer II</div>
+              </div>
+              <div class="duration">March 2023 - Present</div>
+            </div>
+            <div class="job-description">
+              <ul>
+                <li>
+                    Spearheading the migration of legacy Angular applications to React, enhancing performance and maintainability.
+                </li>
+                <li>
+                    Implementing Micro Frontend (MFE) strategies to modularize and optimize frontend architecture.
+                </li>
+                <li>
+                    Contributing to the development of scalable, accessible web applications using .NET and Angular.
+                </li>
+                <li>
+                    Streamlining development workflows by implementing CI/CD pipelines and utilizing NX monorepos for improved code organization and collaboration in a micro-frontend architecture.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="experience-item">
+            <div class="job-header">
+              <div>
+                <div class="company">Tesla, Inc.</div>
+                <div class="job-title">Software Development Team Lead</div>
+              </div>
+              <div class="duration">May 2021 - March 2023</div>
+            </div>
+            <div class="job-description">
+                <ul>
+                  <li>
+                    Led a team of software developers in building high-performance applications for Tesla's operations.
+                  </li>
+                  <li>
+                    Architected and implemented solutions using .NET and Angular.
+                  </li>
+                  <li>
+                    Managed project timelines, mentored junior developers, and ensured code quality through comprehensive review processes.
+                  </li>
+                </ul>
+            </div>
+          </div>
+
+          <div class="experience-item">
+            <div class="job-header">
+              <div>
+                <div class="company">Tesla, Inc.</div>
+                <div class="job-title">Software Developer</div>
+              </div>
+              <div class="duration">August 2019 - May 2021</div>
+            </div>
+            <div class="job-description">
+              <ul>
+                <li>
+                  Developed full-stack applications using .NET Core and Angular to support Tesla's forecasting integrations.
+                </li>
+                <li>
+                  Collaborated with cross-functional teams to deliver robust software solutions.
+                </li>
+                <li>
+                  Implemented automated testing strategies and optimized application performance.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">Technical Skills</h2>
+          <div class="skills-grid">
+            <div class="skill-category">
+              <h4>Backend Development</h4>
+              <div class="skill-tags">
+                <span class="skill-tag" href="https://dotnet.microsoft.com/en-us/">.NET</span>
+                <span class="skill-tag" href="https://nodejs.org/en">Node.js</span>
+                <span class="skill-tag" href="https://www.microsoft.com/en-us/sql-server">SQL Server</span>
+                <span class="skill-tag" href="https://azure.microsoft.com/en-us/services/cosmos-db/">Cosmos DB</span>
+                <span class="skill-tag" href="https://azure.microsoft.com/en-us/services/functions/">Azure Functions</span>
+                <span class="skill-tag" href="https://azure.microsoft.com/en-us/services/api-management/">APIM</span>
+                <span class="skill-tag" href="https://www.oracle.com/java/">Java</span>
+                <span class="skill-tag" href="https://redis.io/">Redis</span>
+            </div>
+            </div>
+            <div class="skill-category">
+              <h4>Frontend Development</h4>
+              <div class="skill-tags">
+                <span class="skill-tag" href="https://angular.dev/">Angular</span>
+                <span class="skill-tag" href="https://www.typescriptlang.org/">TypeScript</span>
+                <span class="skill-tag" href="https://reactjs.org/">React</span>
+                <span class="skill-tag" href="https://tailwindcss.com/">Tailwind</span>
+                <span class="skill-tag" href="https://jasmine.github.io/">Jasmine</span>
+                <span class="skill-tag" href="https://vitest.dev/">Vitest</span>
+                <span class="skill-tag" href="https://playwright.dev/">Playwright</span>
+                <span class="skill-tag" href="https://github.com/pmndrs/zustand">Zustand</span>
+                <span class="skill-tag" href="https://module-federation.io/guide/basic/vite">MFE - Vite Federation</span>
+                <span class="skill-tag" href="https://jotai.org/">Jotai</span>
+                <span class="skill-tag" href="https://azure.microsoft.com/en-us/products/app-service/static">Static Web Apps</span>
+              </div>
+            </div>
+            <div class="skill-category">
+              <h4>Development Tools</h4>
+              <div class="skill-tags">
+                <span class="skill-tag" href="https://nx.dev/">NX</span>
+                <span class="skill-tag" href="https://vitejs.dev/">Vite</span>
+                <span class="skill-tag" href="https://git-scm.com/">Git</span>
+                <span class="skill-tag" href="https://bun.sh/">Bun</span>
+                <span class="skill-tag" href="https://pnpm.io/">Pnpm</span>
+                <span class="skill-tag" href="https://code.visualstudio.com/">VSCode</span>
+                <span class="skill-tag" href="https://github.com/features/copilot">GitHub Copilot</span>
+                <span class="skill-tag" href="https://www.anthropic.com/claude-code">Claude Code</span>
+                <span class="skill-tag" href="https://www.cursor.so/">Cursor</span>
+                <span class="skill-tag" href="https://www.jetbrains.com/help/idea/what-is-new-in-intellij-idea.html">IntelliJ IDEA</span>
+                </div>
+            </div>
+            <div class="skill-category">
+              <h4>Additional Technologies</h4>
+              <div class="skill-tags">
+                <span class="skill-tag" href="https://docs.microsoft.com/en-us/ef/">Entity Framework</span>
+                <span class="skill-tag" href="https://azure.microsoft.com/en-us/">Azure</span>
+                <span class="skill-tag" href="https://www.docker.com/">Docker</span>
+                <span class="skill-tag" href="https://podman.io/">Podman</span>
+                <span class="skill-tag" href="https://www.freedomscientific.com/products/software/jaws/">JAWS</span>
+                <span class="skill-tag" href="https://www.postman.com/">Postman</span>
+                <span class="skill-tag" href="https://www.a11yproject.com/">a11y</span>
+                <span class="skill-tag" href="https://reactnative.dev/">React Native</span>
+                <span class="skill-tag" href="https://nextjs.org/">Next.js</span>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <section class="section">
+          <h2 class="section-title">Military Service</h2>
+          <div class="experience-item">
+            <div class="job-header">
+              <div>
+                <div class="company">United States Marine Corps Reserves</div>
+                <div class="job-title">Air Command and Control Electronics Operator</div>
+              </div>
+              <div class="duration">July 2012 - June 2018</div>
+            </div>
+            <div class="job-description">
+              Maintained and operated complex electronic systems for air traffic control and communications. Demonstrated strong attention to detail, reliability, and ability to work under pressure in mission-critical environments.
+            </div>
+          </div>
+        </section>
+        
+        <section class="section">
+          <h2 class="section-title">Education</h2>
+          <div class="education-item">
+            <div class="degree">Bachelor of Science in Computer Science</div>
+            <div class="school">Liberty University</div>
+            <div class="year">2013 - 2018</div>
+          </div>
+          <div class="education-item">
+            <div class="degree">Bachelor of Science in Criminal Justice</div>
+            <div class="school">Liberty University</div>
+            <div class="year">2013 - 2018</div>
+          </div>
+        </section>
+       
+      </div>
+
+      <div class="foot">
+        <span>Thank you for your time and consideration.</span>
+        <div>
+          <button id="printBtn" class="btn" aria-label="Print or save as PDF">Print / Save PDF</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    // Print button
+    document.getElementById('printBtn')?.addEventListener('click', () => window.print());
+
+    // Technical skills links
+    document.querySelectorAll('.skill-tag').forEach(tag => {
+      tag.addEventListener('click', () => {
+        const url = tag.getAttribute('href');
+        if (!url) return;
+        window.open(url, '_blank');
+      });
+    });
+
+    // Procedurally generate a clean favicon badge for fun
+    function makeBadge(size = 96) {
+      const c = document.createElement('canvas');
+      c.width = c.height = size;
+      const g = c.getContext('2d');
+
+      // background
+      g.fillStyle = '#ffffff';
+      g.fillRect(0, 0, size, size);
+
+      // outer ring
+      g.strokeStyle = '#0f172a';
+      g.lineWidth = size * 0.06;
+      g.beginPath();
+      g.arc(size/2, size/2, size*0.36, 0, Math.PI*2);
+      g.stroke();
+
+      // inner gradient
+      const grd = g.createRadialGradient(size*0.45, size*0.4, size*0.05, size/2, size/2, size*0.4);
+      grd.addColorStop(0, '#eef2ff');
+      grd.addColorStop(1, '#ffffff');
+      g.fillStyle = grd;
+      g.beginPath();
+      g.arc(size/2, size/2, size*0.34, 0, Math.PI*2);
+      g.fill();
+
+      // subtle J ;)
+      g.beginPath();
+      g.lineCap = 'round';
+      g.lineJoin = 'round';
+      g.strokeStyle = '#0f766e';
+      g.lineWidth = size * 0.08;
+      g.moveTo(size*0.62, size*0.32);
+      g.lineTo(size*0.62, size*0.68);
+      g.bezierCurveTo(size*0.62, size*0.80, size*0.38, size*0.80, size*0.38, size*0.68);
+      g.stroke();
+
+      return c.toDataURL('image/png');
+    }
+    (function ensureFavicon(){
+      if (![...document.head.querySelectorAll('link[rel~="icon"]')].length) {
+        const link = document.createElement('link');
+        link.rel = 'icon';
+        link.type = 'image/png';
+        link.href = makeBadge(96);
+        document.head.appendChild(link);
+      }
+    })();
+
+    // Accessibility: focus outlines visible for keyboard users only
+    (function focusVisible() {
+      let usingMouse = false;
+      window.addEventListener('mousedown', () => usingMouse = true);
+      window.addEventListener('keydown', () => usingMouse = false);
+      document.addEventListener('focusin', e => {
+        if (!usingMouse) {
+          e.target.style.outline = '2px solid #0f766e';
+          e.target.style.outlineOffset = '2px';
+        }
+      });
+      document.addEventListener('focusout', e => {
+        e.target.style.outline = '';
+        e.target.style.outlineOffset = '';
+      });
+    })();
+  </script>
+</body>
+</html>
+
+<!--Disclaimer: This was generated partially with AI model openrouter/horizon-beta. As of 2025-08-04, the last time this resume was updated, the horizon-beta model is cloaked-->
